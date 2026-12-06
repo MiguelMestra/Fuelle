@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fuelle · Revista vallenata</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&family=Work+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: revista cultural cálida, de plaza y patio, con rigor de cátedra
+   IDEA: el fuelle del acordeón — pliegues en zigzag que abren y cierran cada sección
+   PICTURE: acordeón ilustrado en portada; las tres raíces (acordeón, caja, guacharaca)
+   COLOUR and TYPE: rojo acordeón dominante, amarillo sol de sabana, tinta tierra; Alfa Slab One (letrero pintado) + Literata + Work Sans
+   LAYOUT: portada a sangre, columnas de lectura de 68ch, recuadros a color a todo el ancho */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#16110e);--ink:light-dark(#1f1812,#f3ebe2);--soft:light-dark(#5d5045,#c9bcae);--red:light-dark(#b5241c,#e0483d);--redd:#8e1b14;--sun:#f2b705;--paper:light-dark(#fbf3e4,#231a15);--line:light-dark(#e6d9c6,#3a2e26)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 "Literata",Georgia,serif;overflow-x:clip}
+h1,h2,h3{font-family:"Alfa Slab One",Georgia,serif;font-weight:400;line-height:1.05;text-wrap:balance;margin:0 0 .5em}
+h2{font-size:clamp(32px,5vw,50px)}h3{font-size:22px;line-height:1.2}
+.ui,nav,.kick,figcaption,.meta{font-family:"Work Sans",system-ui,sans-serif}
+.band{padding:clamp(36px,5vw,72px) max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}.read{max-width:68ch}
+.kick{font-size:14px;font-weight:600;color:var(--red);margin:0 0 8px}
+a{color:var(--red)}
+.pleat{height:22px;background:linear-gradient(135deg,var(--bg) 25%,transparent 25%) -11px 0/22px 22px,linear-gradient(225deg,var(--bg) 25%,transparent 25%) -11px 0/22px 22px,var(--red)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+nav{position:sticky;top:0;z-index:5;background:var(--ink);color:var(--bg);display:flex;gap:4px 18px;flex-wrap:wrap;align-items:center;padding:10px max(5vw,16px);font-size:14px}
+nav b{font-family:"Alfa Slab One";font-weight:400;font-size:18px;color:var(--sun);margin-right:8px}
+nav a{color:inherit;text-decoration:none;padding:6px 0;opacity:.85}nav a:hover,nav a:focus-visible{opacity:1;text-decoration:underline}
+@media(max-width:700px){nav{position:static}}
+.cover{background:var(--red);color:#fff;position:relative;overflow:hidden}
+.cover .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
+.mast{font-size:clamp(76px,15vw,168px);line-height:.9;color:var(--sun);margin:0;letter-spacing:-.01em}
+.cover .sub{font-family:"Work Sans";font-size:clamp(17px,2vw,21px);max-width:30ch;margin:14px 0 26px}
+.cover .meta{font-size:14px;opacity:.9;border-top:2px solid rgba(255,255,255,.35);padding-top:12px;display:flex;flex-wrap:wrap;gap:6px 22px}
+.inside{list-style:none;padding:0;margin:26px 0 0;display:grid;gap:8px;font-family:"Work Sans";font-size:15px}
+.inside a{color:#fff;text-decoration:none;display:flex;gap:12px;align-items:baseline}
+.inside span{font-family:"Alfa Slab One";color:var(--sun);font-size:15px;min-width:5.2em}
+.cover svg{width:100%;height:auto;max-height:560px;filter:drop-shadow(0 18px 28px rgba(0,0,0,.28))}
+@media(max-width:760px){.cover .wrap{grid-template-columns:minmax(0,1fr)}.cover svg{max-height:340px}}
+.fold{transform-origin:center;animation:breathe 5s ease-in-out infinite}
+@keyframes breathe{50%{transform:scaleX(1.06)}}
+</style>
+<nav class="ui" aria-label="Secciones">
+  <b>Fuelle</b>
+  <a href="#editorial">Editorial</a><a href="#historia">Historia</a><a href="#aires">Aires y parranda</a><a href="#entrevista">Entrevista</a><a href="#ellas">Ellas también</a><a href="#mi-historia">Mi historia</a><a href="#recorrido">Recorrido</a><a href="#referencias">Referencias</a>
+</nav>
+<header class="cover band">
+  <div class="wrap">
+    <div>
+      <p class="kick" style="color:#fff">Cátedra de la Cultura Vallenata · UNAD</p>
+      <h1 class="mast">Fuelle</h1>
+      <p class="sub">Revista digital sobre las manifestaciones que configuran la cultura vallenata: su historia, sus aires, su parranda y su gente.</p>
+      <div class="meta"><span>Edición n.º 1 · Diciembre de 2026</span><span>Por Miguel Ángel Mestra Peña</span><span>Grupo 52 · CEAD Medellín</span></div>
+      <ul class="inside">
+        <li><a href="#historia"><span>Historia</span>Del Magdalena Grande a patrimonio de la humanidad</a></li>
+        <li><a href="#aires"><span>Podcast</span>Son, paseo, merengue y puya en 12 minutos</a></li>
+        <li><a href="#ellas"><span>Género</span>Rita Fernández, La Cacica y las que abrieron camino</a></li>
+        <li><a href="#mi-historia"><span>Reflexión</span>Un costeño que escucha vallenato en Uruguay</a></li>
+      </ul>
+    </div>
+    <svg viewBox="0 0 420 460" role="img" aria-label="Ilustración de un acordeón de botones vallenato">
+      <defs>
+        <linearGradient id="bodyL" x1="0" x2="1"><stop offset="0" stop-color="#2a1c14"/><stop offset="1" stop-color="#4a3226"/></linearGradient>
+        <linearGradient id="bodyR" x1="0" x2="1"><stop offset="0" stop-color="#4a3226"/><stop offset="1" stop-color="#2a1c14"/></linearGradient>
+        <linearGradient id="pl" x1="0" x2="1"><stop offset="0" stop-color="#f6c531"/><stop offset=".5" stop-color="#fff2c4"/><stop offset="1" stop-color="#d79b00"/></linearGradient>
+        <g id="btn"><circle r="9" fill="#f7f0e4"/><circle r="9" fill="none" stroke="#b9a58d" stroke-width="2"/><circle cx="-2" cy="-3" r="3" fill="#fff"/></g>
+      </defs>
+      <ellipse cx="210" cy="438" rx="170" ry="14" fill="rgba(0,0,0,.25)"/>
+      <rect x="30" y="60" width="110" height="360" rx="14" fill="url(#bodyL)"/>
+      <rect x="40" y="72" width="90" height="336" rx="8" fill="none" stroke="#f2b705" stroke-width="3"/>
+      <g class="fold">
+        <rect x="140" y="80" width="140" height="320" fill="#7d1610"/>
+        <g id="pleats"></g>
+      </g>
+      <rect x="280" y="60" width="110" height="360" rx="14" fill="url(#bodyR)"/>
+      <rect x="290" y="72" width="90" height="336" rx="8" fill="none" stroke="#f2b705" stroke-width="3"/>
+      <g id="keys"></g>
+      <g id="bass"></g>
+      <path d="M330 60 q0 -40 -40 -44 h-160 q-40 4 -40 44" fill="none" stroke="#2a1c14" stroke-width="10" stroke-linecap="round"/>
+      <text x="85" y="245" text-anchor="middle" fill="#f2b705" font-family="Alfa Slab One" font-size="17" transform="rotate(-90 85 245)">VALLENATO</text>
+    </svg>
+  </div>
+</header>
+<div class="pleat" aria-hidden="true"></div>
+
+<style>
+.ed .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:clamp(20px,4vw,60px)}
+.ed .read p:first-child::first-letter{font-family:"Alfa Slab One";float:left;font-size:4.1em;line-height:.85;padding:6px 10px 0 0;color:var(--red)}
+.sig{font-family:"Work Sans";font-size:15px;color:var(--soft)}
+@media(max-width:760px){.ed .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="editorial" class="band ed">
+  <div class="wrap">
+    <div><p class="kick">Primera sección</p><h2>Editorial</h2><p class="sig">Abrir el fuelle, dejar que suene</p></div>
+    <div class="read">
+      <p>Hay músicas que se escuchan y músicas que se habitan. El vallenato pertenece a las segundas: nació entre vaqueros, juglares y patios del antiguo Magdalena Grande, y hoy suena en cualquier rincón donde haya un colombiano o una colombiana con ganas de recordar de dónde viene. <em>Fuelle</em> toma su nombre de la parte del acordeón que respira, se abre y se cierra, porque eso es lo que queremos hacer en estas páginas: abrir la historia del vallenato para que vuelva a sonar con todo su aire.</p>
+      <p>En esta edición encontrarás un recorrido por los orígenes del género y su camino hasta convertirse en patrimonio cultural inmaterial de la humanidad; un podcast que explica los cuatro aires tradicionales —son, paseo, merengue y puya— con canciones que seguramente has bailado; entrevistas sobre la parranda, ese ritual donde la música se comparte; un espacio dedicado a las mujeres que compusieron, tocaron y gestionaron el vallenato aunque muchas veces la historia las nombrara solo como musas; y una reflexión personal sobre lo que significa cargar esta música lejos de casa.</p>
+      <p>Vale la pena leerla porque detrás de cada canción hay un territorio, una memoria y una comunidad. Conocer el vallenato es conocer una forma de contar el mundo desde el Caribe colombiano. Ponte cómodo o cómoda, sube el volumen y acompáñanos.</p>
+    </div>
+  </div>
+</section>
+
+<style>
+.hist{background:var(--paper)}
+.hist .wrap{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:start}
+.hist figure{margin:0}
+.hist img{width:100%;height:auto;display:block;border:6px solid var(--bg);box-shadow:0 10px 30px rgba(0,0,0,.15)}
+figcaption{font-size:14px;color:var(--soft);margin-top:10px;line-height:1.45}
+.tl{list-style:none;margin:28px 0 0;padding:0;border-left:3px solid var(--red)}
+.tl li{position:relative;padding:0 0 16px 20px;font-family:"Work Sans";font-size:15px;line-height:1.45}
+.tl li::before{content:"";position:absolute;left:-9px;top:5px;width:15px;height:15px;border-radius:50%;background:var(--sun);border:3px solid var(--red)}
+.tl b{display:block;font-family:"Alfa Slab One";font-weight:400;color:var(--red);font-size:17px}
+.side{position:sticky;top:76px}
+@media(max-width:860px){.hist .wrap{grid-template-columns:minmax(0,1fr)}.side{position:static}}
+</style>
+<section id="historia" class="band hist">
+  <div class="wrap">
+    <article class="read">
+      <p class="kick">Segunda sección</p>
+      <h2>La historia del vallenato</h2>
+      <p class="sig">Del canto de vaquería a patrimonio de la humanidad</p>
+      <p>El vallenato nació en el antiguo Magdalena Grande, el territorio que hoy ocupan los departamentos de Cesar, La Guajira y Magdalena. Allí, entre haciendas ganaderas, sabanas y pueblos ribereños, los vaqueros cantaban para acompañar el trabajo y los juglares viajaban de pueblo en pueblo llevando noticias, amores y desafíos en forma de canción. Esa figura del juglar, que la investigación de Salgado (2025) rescata a través de Juancho Polo Valencia, explica por qué el vallenato es ante todo una música narrativa: una crónica cantada de la vida cotidiana de la región.</p>
+      <p>Su sonido es el resultado de un encuentro de culturas. Viloria de la Hoz (2017) muestra cómo, entre 1870 y 1960, el acordeón europeo entró por los puertos del Caribe —Riohacha fue una puerta clave del comercio— y se fue integrando a las cumbiambas y los pasillos que ya se bailaban en la región. A ese instrumento se sumaron la caja, de herencia africana, y la guacharaca, de origen indígena. La UNESCO (2015) resume esta mezcla como la fusión de los cantos de los vaqueros, los cantos de las personas esclavizadas de origen africano y los ritmos de danza de los pueblos indígenas de la Sierra Nevada de Santa Marta.</p>
+      <p>Durante décadas no se llamó «vallenato». Se hablaba de música de acordeón, música provinciana o simplemente de parranda, y cada subregión tenía su propio estilo. El nombre terminó asociándose a Valledupar —«vallenato» es el natural del Valle— y a mediados del siglo XX la radio y la industria discográfica de la costa llevaron estas canciones mucho más allá de los pueblos donde habían nacido, convirtiendo a compositores e intérpretes en figuras reconocidas en todo el país.</p>
+      <p>En 1968, Consuelo Araújo Noguera, Alfonso López Michelsen y Rafael Escalona fundaron en Valledupar el Festival de la Leyenda Vallenata, que consolidó los cuatro aires como el canon de la música tradicional y convirtió la tarima Francisco el Hombre en símbolo nacional. En esa primera edición también se presentó Las Universitarias, la primera agrupación femenina del género, dirigida por la compositora y acordeonera Rita Fernández Padilla (Radio Nacional de Colombia, 2021): una señal temprana de que las mujeres también hacían el vallenato desde la tarima.</p>
+      <p>Con el tiempo, el auge comercial transformó el género y puso en riesgo sus formas tradicionales. Por eso el Ministerio de Cultura formuló en 2013 el Plan Especial de Salvaguardia y, en 2015, la UNESCO inscribió el vallenato tradicional del Magdalena Grande en la Lista del Patrimonio Cultural Inmaterial que requiere medidas urgentes de salvaguardia. Ese reconocimiento no es un punto final, sino una invitación: escuchar, enseñar y seguir componiendo vallenato en sus cuatro aires para que la tradición siga viva.</p>
+    </article>
+    <aside class="side">
+      <figure>
+        <img src="mapa-origenes.jpg" alt="Mapa de Google My Maps con los lugares de origen del vallenato en Magdalena, Cesar y La Guajira" width="1000" height="804" loading="lazy">
+        <figcaption>Mapa «Orígenes del vallenato», elaborado en la Fase 1 del curso: ingreso del acordeón, influencias indígenas y afrocolombianas, fiestas de cumbiamba y pasillo y primeros festivales. <a href="https://www.google.com/maps/d/u/0/edit?mid=1frkhwrD7q0bmdvpHVwQy3qjdoR2heEM&amp;usp=sharing">Abrir el mapa interactivo</a>.</figcaption>
+      </figure>
+      <ol class="tl">
+        <li><b>1870–1960</b>El acordeón entra por los puertos del Caribe y se integra a cumbiambas y pasillos.</li>
+        <li><b>Siglo XX</b>Radio y discos llevan la «música de acordeón» a todo el país.</li>
+        <li><b>1968</b>Primer Festival de la Leyenda Vallenata; se presentan Las Universitarias.</li>
+        <li><b>2013</b>Plan Especial de Salvaguardia del Ministerio de Cultura.</li>
+        <li><b>2015</b>La UNESCO declara el vallenato tradicional patrimonio en salvaguardia urgente.</li>
+      </ol>
+    </aside>
+  </div>
+</section>
+
+<style>
+.roots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin:8px 0 0}
+.roots div{background:var(--bg);border-top:6px solid var(--red);padding:18px}
+.roots svg{width:100%;height:120px;display:block;margin-bottom:10px}
+.roots h3{margin:0 0 4px}.roots p{margin:0;font-family:"Work Sans";font-size:15px;color:var(--soft)}
+.three{background:var(--paper);padding-top:0}
+@media(max-width:700px){.roots{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band three" aria-label="Las tres raíces">
+  <div class="wrap">
+    <div class="roots">
+      <div>
+        <svg viewBox="0 0 200 120" aria-hidden="true"><rect x="20" y="20" width="44" height="86" rx="6" fill="#3a271c"/><rect x="136" y="20" width="44" height="86" rx="6" fill="#3a271c"/><g fill="#b5241c"><path d="M64 26h72v74H64z"/></g><g stroke="#f2b705" stroke-width="3"><path d="M64 26l12 6-12 6 12 6-12 6 12 6-12 6 12 6-12 6 12 6-12 6M136 26l-12 6 12 6-12 6 12 6-12 6 12 6-12 6 12 6-12 6 12 6" fill="none"/></g><g fill="#f7f0e4"><circle cx="150" cy="40" r="4"/><circle cx="164" cy="48" r="4"/><circle cx="150" cy="58" r="4"/><circle cx="164" cy="66" r="4"/><circle cx="150" cy="76" r="4"/><circle cx="164" cy="84" r="4"/></g></svg>
+        <h3>Acordeón</h3><p>Llegó de Europa por el comercio del Caribe. Lleva la melodía y es el corazón de la parranda.</p>
+      </div>
+      <div>
+        <svg viewBox="0 0 200 120" aria-hidden="true"><ellipse cx="100" cy="30" rx="44" ry="12" fill="#e9dcc3" stroke="#7a5a3c" stroke-width="3"/><path d="M56 30v60l18 20h52l18-20V30" fill="#8a5a33"/><path d="M56 30c0 7 20 12 44 12s44-5 44-12" fill="none" stroke="#5e3b20" stroke-width="3"/><g stroke="#f2b705" stroke-width="3"><path d="M60 36l24 70M140 36l-24 70M100 42v66"/></g></svg>
+        <h3>Caja</h3><p>Tambor pequeño de herencia africana que marca el pulso y diferencia cada aire.</p>
+      </div>
+      <div>
+        <svg viewBox="0 0 200 120" aria-hidden="true"><path d="M30 70q70-50 140-10l-6 14q-64-34-128 8z" fill="#c69a5b"/><g stroke="#7a5a3c" stroke-width="2"><path d="M50 62l4 10M62 56l4 10M74 51l4 10M86 48l4 10M98 46l4 10M110 46l4 10M122 47l4 10M134 50l4 10M146 54l4 10"/></g><path d="M60 98l90-60" stroke="#3a271c" stroke-width="5" stroke-linecap="round"/><g stroke="#3a271c" stroke-width="2"><path d="M145 42l14-10M140 46l14-10M150 39l14-10"/></g></svg>
+        <h3>Guacharaca</h3><p>Raspador de origen indígena, hecho de caña o madera, que se frota con un peine.</p>
+      </div>
+    </div>
+  </div>
+</section>
+<div class="pleat" aria-hidden="true"></div>
+
+<style>
+.aires .lead{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
+.player{background:var(--ink);color:var(--bg);padding:24px;border-radius:4px;position:relative}
+.player h3{color:var(--sun);margin-bottom:6px}.player p{font-family:"Work Sans";font-size:15px;margin:0 0 14px;opacity:.9}
+.player audio{width:100%}
+.eq{display:flex;gap:4px;height:34px;align-items:flex-end;margin-bottom:12px}
+.eq i{flex:1;background:var(--red);height:30%;border-radius:2px}
+.playing .eq i{animation:eq .9s ease-in-out infinite alternate}
+@keyframes eq{to{height:100%}}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:36px}
+.card{border:2px solid var(--ink);padding:18px;display:flex;flex-direction:column;gap:8px}
+.card h3{font-size:28px;margin:0;color:var(--red)}
+.tag{font-family:"Work Sans";font-size:13px;font-weight:600;background:var(--sun);color:#1f1812;padding:3px 8px;align-self:flex-start;border-radius:2px}
+.card p{margin:0;font-size:15.5px;line-height:1.5}
+.song{font-family:"Work Sans";font-size:14px;border-top:1px solid var(--line);padding-top:8px;margin-top:auto!important}
+.beat{display:flex;gap:5px;margin:2px 0}.beat span{width:14px;height:14px;border-radius:50%;background:var(--line)}.beat span.on{background:var(--red)}
+@media(max-width:960px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.aires .lead{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:480px){.cards{grid-template-columns:minmax(0,1fr)}}
+.parr{margin-top:44px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px)}
+@media(max-width:760px){.parr{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="aires" class="band aires">
+  <div class="wrap">
+    <div class="lead">
+      <div class="read">
+        <p class="kick">Tercera sección</p>
+        <h2>Los aires vallenatos y la parranda</h2>
+        <p>El vallenato tradicional se canta en cuatro aires: son, paseo, merengue y puya. Cada uno tiene su propio tempo y su propia manera de dividir el pulso, y la caja y la guacharaca son las que permiten reconocerlos de oído. En la Fase 2 del curso preparé un podcast que los explica uno por uno con canciones representativas. Puedes escucharlo aquí mismo mientras lees.</p>
+      </div>
+      <div class="player" id="player">
+        <div class="eq" aria-hidden="true"><i></i><i style="animation-delay:.2s"></i><i style="animation-delay:.5s"></i><i style="animation-delay:.1s"></i><i style="animation-delay:.4s"></i><i style="animation-delay:.3s"></i><i style="animation-delay:.6s"></i><i style="animation-delay:.15s"></i><i style="animation-delay:.45s"></i><i style="animation-delay:.25s"></i></div>
+        <h3>Podcast · 4 aires vallenatos</h3>
+        <p>Miguel Ángel Mestra Peña · Fase 2 · 12 min 42 s</p>
+        <audio id="pod" controls preload="metadata" src="podcast-aires-vallenatos.mp3">Tu navegador no reproduce audio.</audio>
+        <p style="margin:12px 0 0;font-size:14px">También en <a href="https://youtu.be/A2An12nv2NA" style="color:var(--sun)">YouTube</a>.</p>
+      </div>
+    </div>
+
+    <div class="cards" id="cards"></div>
+
+    <div class="parr read" style="max-width:none">
+      <div>
+        <h3>¿Qué es la parranda?</h3>
+        <p>La parranda es el escenario natural del vallenato: una reunión en un patio, una terraza o una casa de familia donde se juntan el acordeón, la caja y la guacharaca, las personas que cantan y las que escuchan. No es un concierto, porque en la parranda no hay una frontera clara entre público y artistas: se pide la canción, se cuenta la historia que hay detrás, se improvisa un verso y se brinda. Allí se estrenaron muchas canciones antes de llegar a los discos.</p>
+      </div>
+      <div>
+        <h3>La parranda hoy</h3>
+        <p>Hoy la parranda convive con tarimas, festivales y plataformas digitales, pero conserva su esencia de encuentro. En diciembre, en cumpleaños o en una despedida, el vallenato sigue siendo la excusa para reunir a la familia. Para conocer cómo la vive la gente, la siguiente sección recoge testimonios de personas cercanas a esta tradición.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.iv{background:var(--ink);color:var(--bg)}
+.iv .kick{color:var(--sun)}.iv a{color:var(--sun)}
+.iv .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:clamp(24px,4vw,64px)}
+.qs{counter-reset:q;list-style:none;padding:0;margin:0;font-family:"Work Sans";font-size:15.5px}
+.qs li{counter-increment:q;padding:10px 0 10px 40px;position:relative;border-bottom:1px solid rgba(255,255,255,.14)}
+.qs li::before{content:counter(q);position:absolute;left:0;top:8px;font-family:"Alfa Slab One";color:var(--sun);font-size:20px}
+.who{display:grid;gap:18px}
+.person{background:rgba(255,255,255,.06);border-left:6px solid var(--red);padding:18px 20px}
+.person h3{color:var(--sun);margin:0}
+.person .meta{font-size:14px;opacity:.8;margin:2px 0 10px}
+.qa{margin:0 0 10px}.qa b{display:block;font-family:"Work Sans";font-size:14px;color:var(--sun);font-weight:600}
+.qa p{margin:2px 0 0}
+.pending{font-family:"Work Sans";font-size:14px;opacity:.75;font-style:italic}
+@media(max-width:860px){.iv .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="entrevista" class="band iv">
+  <div class="wrap">
+    <div>
+      <p class="kick">Tercera sección · Entrevista</p>
+      <h2>Voces de la parranda</h2>
+      <p>Las entrevistas son una herramienta para investigar y aportar conocimiento desde testimonios directos. Para esta edición conversamos con personas de diferentes generaciones y experiencias, procurando escuchar tanto voces de hombres como de mujeres, sobre los aires vallenatos y la parranda.</p>
+      <h3 style="color:var(--sun);margin-top:26px">Cuestionario</h3>
+      <ol class="qs">
+        <li>¿Qué es para usted una parranda vallenata y cómo la recuerda en su vida?</li>
+        <li>¿Cuál de los cuatro aires (son, paseo, merengue o puya) prefiere y por qué?</li>
+        <li>¿Cómo reconoce un aire del otro cuando escucha una canción?</li>
+        <li>¿Qué canción no puede faltar en una parranda?</li>
+        <li>¿Qué compositoras, cantantes o acordeoneras conoce? ¿Cree que las mujeres han tenido el reconocimiento que merecen en el vallenato?</li>
+        <li>¿Cómo ha cambiado la parranda y el vallenato con los años?</li>
+        <li>¿Qué significa el vallenato para su identidad y la de su familia?</li>
+      </ol>
+    </div>
+    <div class="who" id="who"></div>
+  </div>
+</section>
+
+<style>
+.ellas .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);gap:22px}
+.ellas header{grid-column:1/-1;max-width:68ch}
+.she{background:var(--paper);padding:22px;border-bottom:6px solid var(--sun)}
+.she h3{color:var(--red)}.she p{margin:0;font-size:16px}
+.mono{width:64px;height:64px;border-radius:50%;background:var(--red);color:var(--sun);display:grid;place-items:center;font-family:"Alfa Slab One";font-size:24px;margin-bottom:14px}
+@media(max-width:860px){.ellas .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<div class="pleat" aria-hidden="true"></div>
+<section id="ellas" class="band ellas">
+  <div class="wrap">
+    <header>
+      <p class="kick">Perspectiva de género</p>
+      <h2>Ellas también son vallenato</h2>
+      <p>Al analizar las canciones vallenatas, Escamilla Morales y Morales Escorcia (2004) encuentran que la mujer aparece con frecuencia como inspiración: la novia, la amada que se fue o la madre. Detrás de muchas de esas letras, sin embargo, hubo mujeres que compusieron, tocaron el acordeón, cantaron y gestionaron la cultura vallenata en un ambiente que no siempre les abrió la puerta. Nombrarlas es parte de contar la historia completa.</p>
+    </header>
+    <div class="she"><div class="mono" aria-hidden="true">RF</div><h3>Rita Fernández Padilla</h3><p>Compositora, acordeonera y pianista nacida en Santa Marta. Autora de «Sombra perdida» y del himno de Valledupar, dirigió Las Universitarias y llegó a ser la primera mujer en presidir Sayco.</p></div>
+    <div class="she"><div class="mono" aria-hidden="true">CA</div><h3>Consuelo Araújo Noguera</h3><p>«La Cacica». Periodista, escritora y gestora cultural, cofundadora del Festival de la Leyenda Vallenata en 1968 y más tarde ministra de Cultura. Sin su gestión, el vallenato no tendría la tarima que tiene hoy.</p></div>
+    <div class="she"><div class="mono" aria-hidden="true">LU</div><h3>Las Universitarias</h3><p>Primer conjunto femenino del vallenato, invitado al primer Festival en 1968. La agrupación se disolvió por presiones de familiares y parejas que no veían bien que viajaran a tocar: un recordatorio de los obstáculos que enfrentaron.</p></div>
+  </div>
+</section>
+
+<style>
+.mine{background:var(--red);color:#fff}
+.mine .kick{color:var(--sun)}
+.mine .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:clamp(24px,4vw,64px);align-items:start}
+.quote{font-family:"Alfa Slab One";font-size:clamp(26px,3.4vw,38px);line-height:1.15;color:var(--sun);margin:0}
+.mine .read p{margin:0 0 1em}
+.mine a{color:var(--sun)}
+.stamp{margin-top:26px;font-family:"Work Sans";font-size:15px;border-top:2px solid rgba(255,255,255,.35);padding-top:12px}
+@media(max-width:860px){.mine .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="mi-historia" class="band mine">
+  <div class="wrap">
+    <div>
+      <p class="kick">Cuarta sección</p>
+      <h2>Mi historia y la cultura vallenata</h2>
+      <p class="quote">«El vallenato es mi manera de seguir cerca de Colombia.»</p>
+      <p class="stamp">Valencia, Córdoba → Uruguay</p>
+    </div>
+    <div class="read">
+      <p>Soy de la costa atlántica. En Valencia, Córdoba, el pueblo donde nací, la cultura vallenata siempre ha estado presente en todo. Cada diciembre se escucha vallenato las 24 horas del día y en todas partes; es imposible caminar una cuadra sin que un acordeón te acompañe.</p>
+      <p>Mi familia siempre ha sido muy fanática del vallenato clásico, y fueron mis padres quienes me lo inculcaron. Solían hacer fiestas y reuniones con esta música, y en esas noches yo fui aprendiendo las canciones casi sin darme cuenta. Lo que empezó como el sonido de fondo de mi casa terminó siendo mi género favorito, el que más escucho hoy.</p>
+      <p>Mi mamá siempre me hablaba de Rafael Orozco; era uno de sus cantantes preferidos y yo heredé ese gusto. Hoy también es mi cantante favorito. Nunca vi su carrera mientras vivía, por su trágico fallecimiento, pero aprecio profundamente su obra y me inspira a seguir escuchando vallenato aunque la música actual haya tomado un camino distinto al que él le dio al género. Por eso no fue casualidad que en este curso eligiera analizar «Mi novia y mi pueblo», de Octavio Daza, en su voz, ni que en el podcast sonara «Solo para ti».</p>
+      <p>Actualmente no vivo en Colombia, estoy en Uruguay. Aquí el vallenato se ha vuelto mi manera de seguir cerca de mi cultura de origen, de los sentimientos que me daban esos momentos con mis padres y de toda una identidad que no encuentro a mi alrededor. Curiosamente, la canción que analicé en la Fase 3 habla de alguien que regresa y encuentra que su pueblo y su amor no han cambiado; escuchándola desde lejos, entendí que el vallenato cumple esa misma función para quienes estamos fuera: guarda intacto el pueblo en la memoria.</p>
+      <p>Este curso me permitió ponerle nombre a lo que siempre había escuchado: distinguir un son de una puya, ubicar en un mapa dónde llegó el acordeón, conocer a las mujeres que abrieron camino en un género que muchas veces solo las cantó. Hoy no solo disfruto el vallenato, también lo entiendo y lo valoro como patrimonio.</p>
+    </div>
+  </div>
+</section>
+
+<style>
+.rec .wrap>div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:10px}
+.step{border:2px solid var(--ink);padding:20px}
+.step b{font-family:"Alfa Slab One";font-weight:400;font-size:40px;color:var(--sun);-webkit-text-stroke:1px var(--red);display:block;line-height:1}
+.step h3{margin:8px 0 6px}.step p{margin:0;font-size:15.5px}
+@media(max-width:760px){.rec .wrap>div{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="recorrido" class="band rec">
+  <div class="wrap">
+    <p class="kick">Productos del curso</p>
+    <h2>El recorrido</h2>
+    <div>
+      <div class="step"><b>F1</b><h3>Reconocimiento y contexto</h3><p>Mapa geográfico e histórico de los orígenes del vallenato en Cesar, La Guajira y Magdalena. <a href="https://www.google.com/maps/d/u/0/edit?mid=1frkhwrD7q0bmdvpHVwQy3qjdoR2heEM&amp;usp=sharing">Ver mapa</a></p></div>
+      <div class="step"><b>F2</b><h3>Aires y exponentes</h3><p>Podcast sobre el son, el paseo, el merengue y la puya, con canciones representativas. <a href="#aires">Escuchar</a></p></div>
+      <div class="step"><b>F3</b><h3>Pluralidad temática</h3><p>Análisis de «Mi novia y mi pueblo» (Octavio Daza, voz de Rafael Orozco): el paisaje del pueblo como memoria, identidad y afecto.</p></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.refs{background:var(--paper)}
+.refs ul{list-style:none;padding:0;margin:0;columns:2 380px;column-gap:48px;font-size:15px;line-height:1.5}
+.refs li{break-inside:avoid;padding-left:2em;text-indent:-2em;margin-bottom:12px;overflow-wrap:anywhere}
+footer{background:var(--ink);color:var(--bg);font-family:"Work Sans";font-size:14px;text-align:center;padding:22px 16px}
+</style>
+<section id="referencias" class="band refs">
+  <div class="wrap">
+    <p class="kick">Bibliografía</p>
+    <h2>Referencias</h2>
+    <ul id="reflist"></ul>
+  </div>
+</section>
+<footer><span style="font-family:'Alfa Slab One';color:var(--sun)">Fuelle</span> · Revista digital · Cátedra de la Cultura Vallenata, UNAD · 2026</footer>
+
+<script>
+{
+const ns="http://www.w3.org/2000/svg";
+const pl=document.getElementById('pleats');
+let p='';for(let i=0;i<10;i++){const x=140+i*14;p+=`<path d="M${x} 80 l14 0 l0 320 l-14 0z" fill="${i%2?'#9c1d15':'#c22a20'}"/><path d="M${x+7} 80v320" stroke="#f2b705" stroke-width="2" opacity=".7"/>`}pl.innerHTML=p;
+let k='';for(let c=0;c<3;c++)for(let r=0;r<10;r++){if(c===2&&r>8)continue;k+=`<use href="#btn" x="${310+c*25}" y="${100+r*30+(c%2)*15}"/>`}
+document.getElementById('keys').innerHTML=k;
+
+const aires=[
+ {n:'Son',t:'Tempo lento',d:'División binaria',beat:[1,0,1,0],x:'El más pausado y melancólico de los aires. La caja marca un golpe hondo y el bajo del acordeón tiene mucho protagonismo; es ideal para historias de nostalgia y pérdida.',s:'«Alicia adorada», Juancho Polo Valencia'},
+ {n:'Paseo',t:'Tempo moderado a rápido',d:'División binaria',beat:[1,0,1,1],x:'El aire más popular y grabado. Permite letras largas y narrativas, por lo que es el preferido para las canciones románticas y de amor.',s:'«Solo para ti», en la voz de Rafael Orozco con el Binomio de Oro'},
+ {n:'Merengue',t:'Tempo medio',d:'División ternaria',beat:[1,0,0,1,0,0],x:'De ritmo ternario y cadencioso. Tradicionalmente se asocia a la décima y al canto de versos con rima elaborada.',s:'«Mírame fijamente»'},
+ {n:'Puya',t:'Tempo muy rápido',d:'División ternaria',beat:[1,1,1,1,1,1],x:'El aire más veloz y virtuoso: cada instrumento tiene su momento de lucimiento y es la prueba de fuego de los acordeoneros en los festivales.',s:'«La sanguijuela» y «Me dejó solito» (Jorge Celedón)'}
+];
+document.getElementById('cards').innerHTML=aires.map(a=>`<div class="card"><h3>${a.n}</h3><span class="tag">${a.t} · ${a.d}</span><div class="beat" aria-hidden="true">${a.beat.map(v=>`<span class="${v?'on':''}"></span>`).join('')}</div><p>${a.x}</p><p class="song">En el podcast: ${a.s}</p></div>`).join('');
+
+const pod=document.getElementById('pod'),pw=document.getElementById('player');
+pod.addEventListener('play',()=>pw.classList.add('playing'));
+['pause','ended'].forEach(e=>pod.addEventListener(e,()=>pw.classList.remove('playing')));
+
+/* Entrevistas: completar con las respuestas reales */
+const qs=['¿Qué es para usted una parranda vallenata?','¿Qué aire prefiere y por qué?','¿Qué canción no puede faltar en una parranda?','¿Han tenido las mujeres el reconocimiento que merecen en el vallenato?'];
+const people=[
+ {name:'Persona entrevistada 1',meta:'Familiar mayor · por confirmar',a:[]},
+ {name:'Persona entrevistada 2',meta:'Mujer cercana a la tradición vallenata · por confirmar',a:[]},
+ {name:'Persona entrevistada 3',meta:'Persona joven o músico · por confirmar',a:[]}
+];
+document.getElementById('who').innerHTML=people.map(p=>`<div class="person"><h3>${p.name}</h3><p class="meta">${p.meta}</p>${p.a.length?qs.map((q,i)=>p.a[i]?`<div class="qa"><b>${q}</b><p>${p.a[i]}</p></div>`:'').join(''):'<p class="pending">Entrevista en curso: aquí se publicarán sus respuestas.</p>'}</div>`).join('');
+
+const refs=[
+ 'Escamilla Morales, J., &amp; Morales Escorcia, E. (2004). La canción vallenata como acto discursivo. <i>ALED</i>, <i>4</i>(2), 27–53.',
+ 'El Tiempo. (2024). <i>La tierra es el nido y el origen del vallenato | Un canto contado</i> [Video]. YouTube. https://www.youtube.com/watch?v=3vXJA90lQp4',
+ 'Fúquene, J., &amp; García, S. (2024). <i>Introducción a los aires del vallenato</i> [Objeto virtual de aprendizaje]. Repositorio Institucional UNAD. https://repository.unad.edu.co/handle/10596/64670',
+ 'Hernández, D. (2014). <i>La influencia de la música</i>. Repositorio Institucional UNAD. https://repository.unad.edu.co/handle/10596/9610',
+ 'Ministerio de Cultura de Colombia. (2013). <i>Plan especial de salvaguardia para la música vallenata tradicional del Caribe colombiano</i>. https://www.mincultura.gov.co/direcciones/patrimonio-y-memoria/Documents/16-la-musica-vallenata-tradicional-del-caribe-colombiano-PES.pdf',
+ 'Ministerio de Cultura, Dirección de Patrimonio. (2018). <i>La música vallenata tradicional del Caribe colombiano</i> [Video]. YouTube. https://www.youtube.com/watch?v=M7b2WJfl1mk',
+ 'Mestra Peña, M. Á. (2026). <i>Podcast: 4 aires vallenatos</i> [Audio]. YouTube. https://youtu.be/A2An12nv2NA',
+ 'Radio Nacional de Colombia. (2019, 19 de octubre). <i>Alicia adorada, la hermosa composición de Juancho Polo</i>. https://www.radionacional.co/cultura/alicia-adorada-la-hermosa-composicion-de-juancho-polo',
+ 'Radio Nacional de Colombia. (2021, 20 de junio). <i>Los 75 años de Rita Fernández Padilla</i>. https://www.radionacional.co/musica/los-75-anos-de-rita-fernandez-padilla',
+ 'Salgado, J. D. (2025). <i>Obra de arte interactivo «El juglar vallenato Juancho Polo Valencia»: la figura del juglar vallenato en el arte público de Valledupar (Cesar)</i> [Investigación-creación]. Repositorio Institucional UNAD. https://repository.unad.edu.co/handle/10596/77327',
+ 'Seni, G. D. (2024). Análisis retórico de las composiciones del género musical vallenato originario o juglar. <i>Correspondencias &amp; Análisis</i>, (19), 167–195. https://doi.org/10.24265/cian.2024.n19.07',
+ 'Sociedad Antioqueña de Ornitología. (2017). <i>Aves y vallenatos: Álvaro Cogollo Pacheco</i> [Video]. YouTube. https://www.youtube.com/watch?v=LcrTr89fWwo',
+ 'UNESCO. (2015). <i>El vallenato, música tradicional de la región del Magdalena Grande</i>. https://ich.unesco.org/es/USL/musica-vallenata-tradicional-de-la-region-del-magdalena-grande-01095',
+ 'Viloria de la Hoz, J. (2017). Un paseo a lomo de acordeón: aproximación al vallenato, la música del Magdalena Grande, 1870–1960. <i>Memorias</i>, (33), 7–34. https://rcientificas.uninorte.edu.co/index.php/memorias/article/view/9816'
+];
+document.getElementById('reflist').innerHTML=refs.map(r=>`<li>${r}</li>`).join('');
+}
+</script>
+</body>
+</html>
